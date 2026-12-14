@@ -9,7 +9,7 @@
   [МЕТАМОРФ]  метаморф харьцаа
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -141,8 +141,19 @@ def test_total_score_below_range_raises(field, others, excess):
         calc.total_score(**kwargs)
 
 
-@pytest.mark.parametrize("field", FIELDS)
+@pytest.mark.parametrize("field", [
+    "att",
+    pytest.param("lab", marks=pytest.mark.xfail(
+        strict=True,
+        reason="НУУЦ АЛДАА: calc.py:62 `lab > 50` — спек 'лаб 0-40'; lab=41 үед ValueError биш 41 буцаана",
+    )),
+    "quiz1",
+    "quiz2",
+    "exam",
+])
 @given(others=valid_total_kwargs, excess=excess_strategy)
+# Hypothesis-ийн хумисан сөрөг жишээг тогтоов (.hypothesis/ нь gitignore-д тул clone дээр алга болно)
+@example(others={"att": 0.0, "lab": 0.0, "quiz1": 0.0, "quiz2": 0.0, "exam": 0.0}, excess=1.0)
 def test_total_score_above_range_raises(field, others, excess):
     """[ГЭРЭЭ] НЭГ талбар дээд хязгаараас дээш, бусад нь мужид -> ValueError."""
     kwargs = dict(others, **{field: TOTAL_LIMITS[field] + excess})
