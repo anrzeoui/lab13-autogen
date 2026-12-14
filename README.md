@@ -142,3 +142,25 @@ gitignore-д байдаг тул шинэ clone дээр олдсон жишээ
 
 **Хамралт** (`results/pytest-hypothesis.txt`, `results/cov-hypothesis.json`): 20 passed, 1 xfailed;
 **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**.
+
+## Хэсэг C — LLM: хоёр AI-гийн уралдаан
+
+### AI 1 — Claude Sonnet 5.5 (`prompts/ai1.md`)
+
+Эхний prompt-оор 48 тест гарч, 1 нь улаан болсон (`results/pytest-ai1-red.txt`). Давталтаар 26 тест
+нэмэгдэж, дахин 1 улаан гарсан (`results/pytest-ai1-iter-red.txt`). Хоёуланд нь код буруу байсан,
+спекийг зөрчсөн хүлээлт (hallucination) гараагүй.
+
+| Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
+|---|---|---|---|
+| `test_total_score_out_of_range_raises[lab-41]` | `Failed: DID NOT RAISE <class 'ValueError'>` | **Код** (`calc.py:62`, спек лаб 0-40) | Устгаагүй, `xfail(strict=True)` |
+| `test_total_score_result_always_between_0_and_100[lab]` | `AssertionError: lab=41 -> 101` | **Код** (спек «ҮРГЭЛЖ 0-100») | Устгаагүй, `xfail(strict=True)` |
+
+| Үе шат | Тест | Line % | Branch % |
+|---|---|---|---|
+| Өмнө (`cov-ai1-before.json`) | 47 passed, 1 xfailed | 39/39 = 100.0% | 30/30 = 100.0% |
+| Дараа (`cov-ai1-after.json`) | 72 passed, 2 xfailed | 39/39 = 100.0% | 30/30 = 100.0% |
+
+Эхний багц аль хэдийн 100% байсан тул Missing багана хоосон байв. Иймд давталтад «спекэд байгаа ч
+шалгагдаагүй зан төлөв»-ийг асуусан. Хамралтын тоо өөрчлөгдөөгүй мөртлөө алдааг 0-100 инвариантаар
+барьсан шинэ тест нэмэгдсэн.
