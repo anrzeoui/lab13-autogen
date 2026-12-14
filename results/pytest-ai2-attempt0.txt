@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/anrzeoui/Desktop/lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.0, cov-7.1.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests_ai2/test_calc.py ____________________
+ImportError while importing test module '/home/anrzeoui/Desktop/lab13/lab13-autogen/tests_ai2/test_calc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests_ai2/test_calc.py:3: in <module>
+    from calc import add, divide, multiply, subtract
+E   ImportError: cannot import name 'add' from 'calc' (/home/anrzeoui/Desktop/lab13/lab13-autogen/calc.py)
+=========================== short test summary info ============================
+ERROR tests_ai2/test_calc.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.23s ===============================
