@@ -16,16 +16,6 @@ pytest==8.4.2
 pytest-cov==7.1.0
 ```
 
-## AI хэрэгслийн ашиглалт
-
-Энэ лабын ажилд дараах AI хэрэгслүүдийг ашигласан.
-
-- **Claude Code (Claude Opus 5.5):** командуудыг ажиллуулах, `results/` гаралтыг үүсгэх, README болон
-  `prompts/`-ийн тайлбарыг бичихэд туслуулсан. Тоо бүрийг `results/` доторх файлуудаас авсан бөгөөд
-  `pytest`, `covpct.py`-аар дахин ажиллуулж шалгасан.
-- **Хэсэг C, AI 1:** Claude Sonnet 5.5 (claude.ai), `prompts/ai1.md`.
-- **Хэсэг C, AI 2:** ChatGPT, Codex CLI, gpt-6-luna, `prompts/ai2.md`.
-
 ## Хэсэг A — Pynguin (хайлтад суурилсан)
 
 ```bash
